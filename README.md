@@ -3,18 +3,18 @@
 Windows용 디스크 **관리·기록** 도구. NTFS MFT를 직접 읽어 드라이브 전체를 빠르게 스캔하고
 무엇이 공간을 차지하는지(폴더·파일·프로그램·파일 나이)와 **언제 얼마나 늘었는지**를 기록해 보여 줍니다.
 
-버전 1.0.2 · Windows 10/11 x64 · 한국어
+버전 1.1.4 · Windows 10/11 x64 · 한국어 · English
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="screenshots/tree-dark.png">
-  <img src="screenshots/tree-light.png" alt="폴더 트리 화면">
+  <source media="(prefers-color-scheme: dark)" srcset="screenshots/home-dark.png">
+  <img src="screenshots/home.png" alt="홈 화면">
 </picture>
 
 <sub>화면은 모두 예시 폴더를 스캔한 모습입니다.</sub>
 
 ## 설치와 실행
 
-1. [Releases](https://github.com/tachens/recorDisk-release/releases/latest)에서 `recorDisk-1.0.2-win-x64.zip`을 내려받습니다.
+1. [Releases](https://github.com/tachens/recorDisk-release/releases/latest)에서 `recorDisk-1.1.4-win-x64.zip`을 내려받습니다.
 2. zip을 **`C:\Program Files\recorDisk`** 폴더에 통째로 풉니다(폴더를 만들 때 관리자 확인 창이 뜹니다).
    `recorDisk.exe` 옆의 DLL 파일들도 필요하니 exe만 따로 옮기지 마세요.
 3. 그 폴더의 `recorDisk.exe`를 실행합니다. 자주 쓰면 마우스 오른쪽 단추 → '시작 화면에 고정'.
@@ -32,6 +32,13 @@ Windows용 디스크 **관리·기록** 도구. NTFS MFT를 직접 읽어 드라
 
 ## 기능
 
+**홈(켜면 먼저 뜨는 화면)**
+- 지난 스캔 기록으로 바로 보여 주고, 관리자 권한이면 뒤에서 다시 스캔해 최신으로 바꿈(설정에서 끌 수 있음)
+- 사용 중·여유 공간·정리 가능·지난번보다 카드, 드라이브 구성(스캔된 파일 / 시스템·못 읽은 곳(미분류 용량) / 여유)
+- 가장 큰 폴더, 변동 내역(지난 기록보다 많이 늘거나 준 폴더), 파일 종류, 파일 나이
+- 여유 공간 추이 그래프(30일·1년)와 지난 스캔 이후 줄어든 공간을 파일·미분류로 나눈 한 줄
+- '다음에 해 볼 것' 바로가기와 왼쪽 메뉴 숫자 배지
+
 **스캔**
 - 드라이브·폴더 스캔(자동·MFT 전용·일반 방식), 내 PC(여러 드라이브 한 번에)
 - 새로 고침(F5): NTFS 변경 기록(USN)으로 바뀐 것만 반영해 몇 초 만에 최신화. 전체 스캔은 Ctrl+F5
@@ -44,10 +51,9 @@ Windows용 디스크 **관리·기록** 도구. NTFS MFT를 직접 읽어 드라
 - 파일 나이: 수정한 날짜별 용량 막대, 월별 보기에서 막대를 끌어 여러 달 고르기
 - 프로그램별 용량: 설치 목록 + Steam·Epic 게임, 설치 폴더와 AppData·ProgramData 데이터 합산
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="screenshots/treemap-dark.png">
-  <img src="screenshots/treemap-light.png" alt="트리맵 화면">
-</picture>
+![폴더 트리 화면](screenshots/tree.png)
+
+![트리맵 화면](screenshots/treemap.png)
 
 ![파일 나이 화면](screenshots/age.png)
 
@@ -59,8 +65,9 @@ Windows용 디스크 **관리·기록** 도구. NTFS MFT를 직접 읽어 드라
 ![변화 비교와 사용량 추이 화면](screenshots/compare.png)
 
 **정리**
-- 정리 추천: 임시 파일·캐시·업데이트 파일·덤프 등을 안전/확인 후/참고로 분류(직접 지우지 않음)
-- 중복 파일 찾기(같은 크기 → 앞뒤 64KB → 전체 SHA-256)
+- 정리 추천: 임시 파일·캐시·덤프 등을 안전/확인 후/참고로 분류하고, 줄을 눌러 고른 항목만 정리(Windows 업데이트 파일 등 Windows가 관리하는 곳은 디스크 정리로 안내)
+  (안전 항목은 바로 삭제, 확인 후 항목은 휴지통). 정리한 내용은 '기록 보기'로 30일 동안 확인
+- 중복 파일 찾기(같은 크기 → 앞뒤 64KB → 전체 SHA-256), 묶음마다 가장 오래된 파일에 '원본' 표시, 원본만 남기고 고르기
 - 휴지통으로 보내기(트리·찾기·중복·파일 나이 목록, 시스템 위치 보호), 프로그램 '제거…'
 - CSV 내보내기(각 목록 우클릭)
 
@@ -69,8 +76,12 @@ Windows용 디스크 **관리·기록** 도구. NTFS MFT를 직접 읽어 드라
 ![중복 파일 화면](screenshots/dup.png)
 
 **알림·설정**
-- 디스크 부족 알림: 켜면 창을 닫아도 트레이에 남아 10분마다 남은 공간 확인, 기준을 넘으면 하루 한 번 Windows 알림
+- 디스크 부족 알림: 켜면 창을 닫아도 트레이에 남아 10분마다 남은 공간을 확인·기록하고, 사용률(%)이나 최소 남길 공간(GB)
+  기준을 넘으면 하루 한 번 Windows 알림. 기준은 직접 입력하고 드라이브마다 따로 정할 수 있음
+- 트레이 아이콘을 누르면 드라이브별 남은 공간·정상/부족·최근 24시간 변화를 보여 주는 작은 창(테마는 프로그램을 따르거나 따로 고름)
+- 하나만 실행: 이미 떠 있으면 그 창이 앞으로 나오고, 탐색기 우클릭으로 고른 폴더는 그 창이 받아 스캔
 - 스캔 뒤 메모리 정리(선택, 기본 끔): C: 기준 약 1.1 GB → 0.7 GB, 대신 스캔 직후 1초쯤 멈출 수 있음
+- 화면 언어(시스템/한국어/English, 다시 시작하면 바뀜). 영어 화면에서도 "This PC"와 영어 기간("3-4 months")을 입력할 수 있음
 - 테마(시스템/밝은/어두운), 크기 단위, 보라색 테마
 
 ## 알려진 제한
@@ -82,7 +93,18 @@ Windows용 디스크 **관리·기록** 도구. NTFS MFT를 직접 읽어 드라
 
 ## 라이선스
 
-© 2026 recorDisk. 모든 권리 보유(별도 라이선스 없음).
+© 2026 T4chen. 모든 권리 보유(별도 라이선스 없음).
+
+recorDisk는 있는 그대로 무료로 제공되며, 사용으로 생긴 데이터 손실 등에 대해 보증하지 않습니다.
+파일을 지우거나 정리하기 전에 확인 창의 목록을 꼭 확인하세요.
 
 로고 글꼴 [Sora](https://github.com/sora-xor/sora-font)는 SIL Open Font License 1.1을 따릅니다
 (배포본 `licenses/Sora-OFL.txt`).
+exe 안에 함께 들어가는 .NET 런타임과 WPF는 MIT 라이선스를 따릅니다
+(배포본 `licenses/dotnet-LICENSE.txt`, 제3자 고지 `licenses/dotnet-THIRD-PARTY-NOTICES.txt`).
+
+## 개인정보
+
+인터넷에 연결하지 않으며 어떤 정보도 보내지 않습니다. 자세한 내용은 [개인정보 처리방침](PRIVACY.md)을 보세요.
+
+문의: recordisk4@gmail.com
